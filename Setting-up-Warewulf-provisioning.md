@@ -16,4 +16,5 @@ wwctl container import file://root/rockylinux-9-nvidia/rockylinux-9-nvidia-v1.ta
 ```
 I accidentally removed the name at the end of the command, so it got automatically named to `rockylinux-9-nvidia-v1.tar`.
 
+<img width="784" alt="Screenshot 2025-04-07 at 3 42 40 PM" src="https://github.com/user-attachments/assets/23e9ea58-7961-4763-b3d4-90835028af20" />
 `ink-ellie` seems to be unable to boot the image after I assigned it. I'm going to retry installing drivers using the shell method instead in the second half of the article, except instead of using the docker image from the article, I copied the container `rocky-9.4-new` to `rocky-9.4-new-nvidia`. 
