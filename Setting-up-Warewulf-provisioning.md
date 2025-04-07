@@ -9,6 +9,7 @@ wwctl image import file://rockylinux-9-nvidia-v1.tar rockylinux-9-nvidia-v1
 and I ran into the issue 
 ```
 ERROR: unknown command "image" for "wwctl".
+```
 I got it to work with
 ```
 wwctl image import file://root/rockylinux-9-nvidia/rockylinux-9-nvidia-v1.tar
