@@ -12,6 +12,6 @@ ERROR: unknown command "image" for "wwctl".
 ```
 I got it to work with
 ```
-wwctl image import file://root/rockylinux-9-nvidia/rockylinux-9-nvidia-v1.tar
+wwctl container import file://root/rockylinux-9-nvidia/rockylinux-9-nvidia-v1.tar
 ```
 I accidentally removed the name at the end of the command, so it got automatically named to `rockylinux-9-nvidia-v1.tar`.
