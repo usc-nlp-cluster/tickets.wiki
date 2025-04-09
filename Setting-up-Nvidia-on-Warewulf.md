@@ -1,6 +1,15 @@
-Logging our experiences setting up Warewulf.
+Logging my experience setting Nvidia drivers on Warewulf.
 
-# NVIDIA setup
+# Attempt 2
+
+From my previous attempt, I learned that installing Nvidia drivers on top of the base image causes the image size to balloon to 7GB.
+This is a problem because the nodes can't boot from images over 4GB.
+Today I will be following [this tutorial](https://ciq.com/blog/splitting-warewulf-images-between-pxe-and-nfs/)
+on a system where the boot image stays small, then brings in installed packages over NFS.
+
+
+# Attempt 1
+
 My current task is [creating an image with Nvidia drivers](https://kb.ciq.com/article/installing-nvidia-drivers).
 I got to the step where I need to run 
 ```bash
@@ -28,4 +37,5 @@ Resetting to the previous image (`rocky-9.4-new`) to see if it will boot now.
 Now it can't seem to boot from `rocky-9.4-new` either:
 
 <img width="992" alt="Screenshot 2025-04-07 at 4 02 32 PM" src="https://github.com/user-attachments/assets/18813709-d216-4feb-a750-7fdf2a0d822b" />
+
 
