@@ -7,6 +7,57 @@ This is a problem because the nodes can't boot from images over 4GB.
 Today I will be following [this tutorial](https://ciq.com/blog/splitting-warewulf-images-between-pxe-and-nfs/)
 on a system where the boot image stays small, then brings in installed packages over NFS.
 
+I will also document where I depart from the tutorial.
+
+## Root image
+I use `rocky-9.4` and copy it to `rocky-9.4-nvidia`.
+
+## Installing some software
+Instead of the software in the tutorial, I will install latest Nvidia drivers, as in the [tutorial](https://kb.ciq.com/article/installing-nvidia-drivers) from my last attempt.
+
+## Excluding software from the final image
+In the example, they exclude only /opt/*, but this doesn't do much the 3GB that I have to get rid of. 
+I'm able to get it below 4GB by excluding the following.
+```
+[rocky-9.4-nvidia] Warewulf> cat /etc/warewulf/excludes
+/boot/
+/usr/share/GeoIP
+/usr/lib64/*
+/usr/lib/*
+/usr/share/nvidia
+/usr/src/*
+/usr/bin/*
+```
+I notice that the image does not build if `/usr/share/` is eliminated, so I keep that in.
+The paths that I exclude will have to be loaded via NSF.
+
+To do load them via NSF, I add
+```
+nsf:
+  export paths:
+    - path: /srv/warewulf/chroots/rocky-9.4-nvidia/rootfs/usr/lib64
+      export options: rw,sync,no_root_squash
+      mount: false
+    - path: /srv/warewulf/chroots/rocky-9.4-nvidia/rootfs/usr/lib
+      export options: rw,sync,no_root_squash
+      mount: false
+    - path: /srv/warewulf/chroots/rocky-9.4-nvidia/rootfs/usr/share/nvidia
+      export options: rw,sync,no_root_squash
+      mount: false
+    - path: /srv/warewulf/chroots/rocky-9.4-nvidia/rootfs/usr/src
+      export options: rw,sync,no_root_squash
+      mount: false
+    - path: /srv/warewulf/chroots/rocky-9.4-nvidia/rootfs/usr/bin
+      export options: rw,sync,no_root_squash
+      mount: false
+```
+to `/etc/warewulf/warewulf.conf` on `ink-ron`.
+
+I have now arrived at the section *mounting the software on the compute node*, 
+but the command I'm told to run `wwctl overlay list -a rocky-9.4-nvidia` doesn't work.
+I try creating an overlay with that name, but now the `FILES/DIRS` just says 0 when I run the command. 
+Not sure yet how to proceed, will continue tomorrow.
+
 
 # Attempt 1
 
